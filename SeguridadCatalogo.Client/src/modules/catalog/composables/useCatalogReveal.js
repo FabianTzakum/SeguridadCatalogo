@@ -1,0 +1,73 @@
+import { onMounted, onUnmounted, ref } from "vue"
+
+export function useCatalogReveal(options = {}) {
+    const scope = ref(null)
+    let observer = null
+
+    const {
+        selector = "[data-reveal]",
+        visibleClass = "is-visible",
+        rootMargin = "0px 0px -10% 0px",
+        threshold = 0.14,
+        stagger = 70,
+        once = true
+    } = options
+
+    onMounted(() => {
+        if (typeof window === "undefined") return
+        if (!scope.value) return
+
+        const elements = Array.from(scope.value.querySelectorAll(selector))
+
+        if (!elements.length) return
+
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+
+        if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+            elements.forEach((element) => {
+                element.classList.add(visibleClass)
+            })
+
+            return
+        }
+
+        observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return
+
+                    const index = elements.indexOf(entry.target)
+                    const delay = Math.max(0, index) * stagger
+
+                    window.setTimeout(() => {
+                        entry.target.classList.add(visibleClass)
+                    }, delay)
+
+                    if (once) {
+                        observer.unobserve(entry.target)
+                    }
+                })
+            },
+            {
+                root: null,
+                rootMargin,
+                threshold
+            }
+        )
+
+        elements.forEach((element) => observer.observe(element))
+    })
+
+    onUnmounted(() => {
+        if (observer) {
+            observer.disconnect()
+            observer = null
+        }
+    })
+
+    return {
+        scope
+    }
+}

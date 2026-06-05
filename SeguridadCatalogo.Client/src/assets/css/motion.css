@@ -1,0 +1,322 @@
+:root {
+  --motion-duration-fast: 180ms;
+  --motion-duration-base: 260ms;
+  --motion-duration-slow: 520ms;
+  --motion-duration-page: 720ms;
+
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.motion-fade-in {
+  animation: motion-fade-in var(--motion-duration-page) var(--motion-ease-out) both;
+}
+
+.motion-fade-up {
+  animation: motion-fade-up var(--motion-duration-page) var(--motion-ease-out) both;
+}
+
+.motion-fade-down {
+  animation: motion-fade-down var(--motion-duration-page) var(--motion-ease-out) both;
+}
+
+.motion-slide-left {
+  animation: motion-slide-left var(--motion-duration-page) var(--motion-ease-out) both;
+}
+
+.motion-slide-right {
+  animation: motion-slide-right var(--motion-duration-page) var(--motion-ease-out) both;
+}
+
+.motion-scale-in {
+  animation: motion-scale-in var(--motion-duration-slow) var(--motion-ease-soft) both;
+}
+
+.motion-soft-pop {
+  animation: motion-soft-pop var(--motion-duration-slow) var(--motion-ease-soft) both;
+}
+
+.motion-delay-1 {
+  animation-delay: 80ms;
+}
+
+.motion-delay-2 {
+  animation-delay: 160ms;
+}
+
+.motion-delay-3 {
+  animation-delay: 240ms;
+}
+
+.motion-delay-4 {
+  animation-delay: 320ms;
+}
+
+.motion-hover-lift {
+  transition:
+    transform var(--motion-duration-base) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out),
+    border-color var(--motion-duration-base) var(--motion-ease-out),
+    background var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.motion-hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+.motion-image-zoom {
+  overflow: hidden;
+}
+
+.motion-image-zoom img {
+  transition: transform 700ms var(--motion-ease-soft);
+}
+
+.motion-image-zoom:hover img {
+  transform: scale(1.045);
+}
+
+.motion-focus-ring {
+  outline: 0;
+  transition:
+    box-shadow var(--motion-duration-fast) var(--motion-ease-out),
+    border-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+.motion-focus-ring:focus-visible {
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
+}
+
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--motion-duration-page) var(--motion-ease-out),
+    transform var(--motion-duration-page) var(--motion-ease-out);
+}
+
+.motion-stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.motion-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--motion-duration-page) var(--motion-ease-out),
+    transform var(--motion-duration-page) var(--motion-ease-out);
+}
+
+.motion-stagger.is-visible > *:nth-child(1) {
+  transition-delay: 40ms;
+}
+
+.motion-stagger.is-visible > *:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.motion-stagger.is-visible > *:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.motion-stagger.is-visible > *:nth-child(4) {
+  transition-delay: 220ms;
+}
+
+.motion-stagger.is-visible > *:nth-child(5) {
+  transition-delay: 280ms;
+}
+
+.motion-stagger.is-visible > *:nth-child(6) {
+  transition-delay: 340ms;
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes motion-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes motion-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes motion-soft-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.drawer-enter-active,
+.drawer-leave-active {
+  transition: opacity var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.drawer-enter-active .drawer-panel,
+.drawer-leave-active .drawer-panel {
+  transition: transform var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.drawer-enter-from,
+.drawer-leave-to {
+  opacity: 0;
+}
+
+.drawer-enter-from .drawer-panel,
+.drawer-leave-to .drawer-panel {
+  transform: translateX(100%);
+}
+
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.modal-enter-active .modal-panel,
+.modal-leave-active .modal-panel {
+  transition:
+    transform var(--motion-duration-base) var(--motion-ease-out),
+    opacity var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .modal-panel,
+.modal-leave-to .modal-panel {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+}
+
+.accordion-enter-active,
+.accordion-leave-active {
+  overflow: hidden;
+  transition:
+    max-height var(--motion-duration-base) var(--motion-ease-out),
+    opacity var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.accordion-enter-from,
+.accordion-leave-to {
+  max-height: 0;
+  opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .motion-hover-lift:hover {
+    transform: none;
+  }
+
+  .motion-reveal,
+  .motion-stagger > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion-reveal.is-visible,
+  .motion-stagger.is-visible > * {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .motion-reveal,
+  .motion-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

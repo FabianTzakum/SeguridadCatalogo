@@ -1,0 +1,39 @@
+@media print {
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html {
+    background: #ffffff !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: underline;
+  }
+
+  img,
+  svg {
+    break-inside: avoid;
+  }
+
+  .no-print,
+  .app-shell__header,
+  .app-shell__footer,
+  .app-shell__whatsapp {
+    display: none !important;
+  }
+
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
