@@ -1,0 +1,18 @@
+using SeguridadCatalogo.Api.Entities.Common;
+
+namespace SeguridadCatalogo.Api.Entities.Catalog;
+
+public sealed class CatalogBrand : AuditableEntity
+{
+    public string Name { get; set; } = string.Empty;
+
+    public string Slug { get; set; } = string.Empty;
+
+    public string? LogoUrl { get; set; }
+
+    public int SortOrder { get; set; }
+
+    public bool IsActive { get; set; } = true;
+
+    public ICollection<CatalogProduct> Products { get; set; } = [];
+}

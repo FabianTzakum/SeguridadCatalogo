@@ -1,0 +1,6 @@
+@SeguridadCatalogo.Api_HostAddress = http://localhost:5224
+
+GET {{SeguridadCatalogo.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
